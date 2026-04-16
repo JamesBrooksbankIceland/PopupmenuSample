@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PopupmenuSample.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:buttons="clr-namespace:Syncfusion.Maui.Toolkit.Buttons;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:control="clr-namespace:PopupmenuSample;assembly=PopupmenuSample"
+    xmlns:mc="clr-namespace:PopupmenuSample.MainContainer"
+    x:DataType="control:MainPage"
+    xmlns:syncfusion="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit">
+    <mc:MainContainer x:Name="ViewMainContainer">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <control:MenuContainer
+                    x:Name="MeatballMenu"
+                    ItemList="{Binding MeatballMenuReasons}"
+                    RelativeView="{x:Reference SfButton}"
+                    SelectCommand="{Binding SelectCommand}" />
+            <VerticalStackLayout Grid.Row="1">
+                <Label
+                x:Name="Label1"
+                HorizontalOptions="Center"
+                Text="Click button to open the popup menu"
+                VerticalOptions="Center" />
+                <buttons:SfButton
+                x:Name="SfButton"
+                Background="White"
+                BackgroundColor="White"
+                Clicked="SfButton_Clicked"
+                CornerRadius="4"
+                HeightRequest="49.5"
+                HorizontalOptions="Center"
+                ImageSize="25"
+                ImageSource="ellipsis_icon.png"
+                ShowIcon="True"
+                Stroke="DarkGray"
+                StrokeThickness="2"
+                WidthRequest="49.5" />
+            </VerticalStackLayout>
+
+        </Grid>
+    </mc:MainContainer>
+
+
+</ContentPage>
